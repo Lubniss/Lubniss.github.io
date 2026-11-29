@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luvnish Mahalwal · Portfolios</title>
+<meta name="description" content="Luvnish Mahalwal: video editing portfolio, and game and software development portfolio.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Luvnish Mahalwal · Portfolios">
+<meta property="og:description" content="Pick a portfolio: video editing, or game and software development.">
+<meta property="og:url" content="https://lubniss.github.io/">
+<meta property="og:image" content="https://lubniss.github.io/media/video.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0160AC">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=1">
+<script>document.documentElement.classList.add('js');addEventListener('DOMContentLoaded',function(){requestAnimationFrame(function(){document.documentElement.classList.add('ready')})})</script>
+</head>
+<body>
+<main>
+  <div class="dots" aria-hidden="true"></div>
+  <!-- soft, realistic clouds: circle clusters roughened with an SVG noise filter -->
+  <svg class="clouds clouds-wide" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="cloud-soft" x="-40%" y="-60%" width="180%" height="220%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.011" numOctaves="4" seed="7" result="n"/>
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="70" xChannelSelector="R" yChannelSelector="G" result="d"/>
+        <feGaussianBlur in="d" stdDeviation="7"/>
+      </filter>
+      <filter id="cloud-shade" x="-40%" y="-60%" width="180%" height="220%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.014" numOctaves="3" seed="2" result="n"/>
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="60" xChannelSelector="R" yChannelSelector="G" result="d"/>
+        <feGaussianBlur in="d" stdDeviation="12"/>
+      </filter>
+      <g id="puff">
+        <circle cx="0" cy="0" r="62"/><circle cx="72" cy="-34" r="80"/><circle cx="160" cy="-8" r="66"/>
+        <circle cx="226" cy="22" r="48"/><circle cx="-60" cy="28" r="44"/><ellipse cx="84" cy="40" rx="170" ry="40"/>
+      </g>
+    </defs>
+    <g class="cloud c1" transform="translate(220 150) scale(.9)"><use href="#puff" fill="#9fb8d6" filter="url(#cloud-shade)" transform="translate(6 22)"/><use href="#puff" fill="#fff" filter="url(#cloud-soft)"/></g>
+    <g class="cloud c2" transform="translate(1090 110) scale(.75)"><use href="#puff" fill="#9fb8d6" filter="url(#cloud-shade)" transform="translate(6 22)"/><use href="#puff" fill="#fff" filter="url(#cloud-soft)"/></g>
+    <g class="cloud c3" transform="translate(-40 560) scale(1.05)"><use href="#puff" fill="#9fb8d6" filter="url(#cloud-shade)" transform="translate(6 22)"/><use href="#puff" fill="#fff" filter="url(#cloud-soft)"/></g>
+    <g class="cloud c4" transform="translate(1200 600) scale(.95)"><use href="#puff" fill="#9fb8d6" filter="url(#cloud-shade)" transform="translate(6 22)"/><use href="#puff" fill="#fff" filter="url(#cloud-soft)"/></g>
+    <g class="cloud c5" transform="translate(640 690) scale(.6)"><use href="#puff" fill="#9fb8d6" filter="url(#cloud-shade)" transform="translate(6 22)"/><use href="#puff" fill="#fff" filter="url(#cloud-soft)"/></g>
+  </svg>
+  <svg class="clouds clouds-phone" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none" viewBox="0 0 400 820" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+    <g transform="translate(-90 175) scale(0.5)"><use href="#puff" fill="#9fb8d6" filter="url(#cloud-shade)" transform="translate(6 22)"/><use href="#puff" fill="#fff" filter="url(#cloud-soft)"/></g><g transform="translate(300 95) scale(0.42)"><use href="#puff" fill="#9fb8d6" filter="url(#cloud-shade)" transform="translate(6 22)"/><use href="#puff" fill="#fff" filter="url(#cloud-soft)"/></g><g transform="translate(290 400) scale(0.45)"><use href="#puff" fill="#9fb8d6" filter="url(#cloud-shade)" transform="translate(6 22)"/><use href="#puff" fill="#fff" filter="url(#cloud-soft)"/></g><g transform="translate(-110 520) scale(0.5)"><use href="#puff" fill="#9fb8d6" filter="url(#cloud-shade)" transform="translate(6 22)"/><use href="#puff" fill="#fff" filter="url(#cloud-soft)"/></g><g transform="translate(250 745) scale(0.5)"><use href="#puff" fill="#9fb8d6" filter="url(#cloud-shade)" transform="translate(6 22)"/><use href="#puff" fill="#fff" filter="url(#cloud-soft)"/></g>
+  </svg>
+  <div class="inner">
+    <h1 class="name">Luvnish Mahalwal</h1>
+    <p class="pick">Pick a portfolio</p>
+    <ul class="choices">
+      <li>
+        <a class="choice red" href="https://lubniss.github.io/portfolio/">
+          <img src="media/video.jpg" width="800" height="450" alt="">
+          <span class="txt"><span><span class="label">Motion graphics · Colour grading · Graphic design</span><b>Video editor</b><span class="sub">Product demos, explainers and colour grades.</span></span><span class="go" aria-hidden="true">→</span></span>
+        </a>
+      </li>
+      <li>
+        <a class="choice yellow" href="https://lubniss.github.io/dev-portfolio/">
+          <img src="media/dev.jpg" width="800" height="450" alt="">
+          <span class="txt"><span><span class="label">Unity · Godot · React Native</span><b>Game &amp; software dev</b><span class="sub">Game clips and the Civic Map Alerting app.</span></span><span class="go" aria-hidden="true">→</span></span>
+        </a>
+      </li>
+    </ul>
+  </div>
+</main>
+<footer>
+  <span>Luvnish Mahalwal</span>
+  <a href="mailto:lub.mahal@gmail.com">lub.mahal@gmail.com</a>
+</footer>
+</body>
+</html>

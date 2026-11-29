@@ -1,0 +1,65 @@
+/* Luvnish Mahalwal · landing page: pick a portfolio */
+:root{--blue:#0160AC;--red:#E60026;--yellow:#FCEA0E;--white:#FFFFFF;--black:#050505;--snap:200ms cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box}
+html{background:var(--blue)}
+body{margin:0;min-height:100svh;font-family:'Archivo',Arial,sans-serif;color:var(--white);background:var(--blue);overflow-x:hidden;
+  display:flex;flex-direction:column}
+img{display:block;width:100%;height:auto}
+:focus-visible{outline:4px solid var(--yellow);outline-offset:4px;box-shadow:0 0 0 8px var(--black)}
+
+/* background: clouds + halftone dots */
+.clouds{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.92}
+.clouds-wide{display:none}
+.dots{position:absolute;top:0;right:0;width:360px;height:360px;z-index:0;pointer-events:none;color:#00315a;opacity:.55;
+  background-image:radial-gradient(circle,currentColor 2.6px,transparent 3px);background-size:13px 13px;
+  -webkit-mask-image:radial-gradient(circle at 100% 0%,#000 0,transparent 70%);mask-image:radial-gradient(circle at 100% 0%,#000 0,transparent 70%)}
+
+main{position:relative;flex:1;padding:48px 20px 56px;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
+.inner{position:relative;z-index:1;width:100%;max-width:1100px;display:flex;flex-direction:column;align-items:center;text-align:center}
+
+.name{margin:0;font-family:'Anton',Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:.88;font-size:19vw;
+  text-shadow:6px 6px 0 var(--black)}
+.pick{display:inline-block;margin:18px 0 34px;font-family:'Anton',Impact,sans-serif;text-transform:uppercase;font-size:1.5rem;letter-spacing:.04em;line-height:1;
+  background:var(--yellow);color:var(--black);border:3px solid var(--black);box-shadow:5px 5px 0 var(--black);padding:8px 14px 6px;transform:rotate(-2deg)}
+
+/* the two choices */
+.choices{list-style:none;margin:0;padding:0;width:100%;display:grid;grid-template-columns:minmax(0,1fr);gap:30px}
+.choice{display:block;text-align:left;text-decoration:none;color:var(--black);border:4px solid var(--black);box-shadow:9px 9px 0 var(--black);
+  transition:translate var(--snap),box-shadow var(--snap)}
+.choice:hover,.choice:active{translate:4px 4px;box-shadow:5px 5px 0 var(--black)}
+.choice.red{background:var(--red);color:var(--white)}
+.choice.yellow{background:var(--yellow)}
+.choice img{aspect-ratio:16/9;object-fit:cover;border-bottom:4px solid var(--black)}
+.choice .txt{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:14px 16px 16px}
+.choice .label{display:block;font-stretch:70%;font-weight:800;text-transform:uppercase;letter-spacing:.08em;font-size:12px;margin-bottom:6px}
+.choice b{display:block;font-family:'Anton',Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:2.1rem;line-height:.95}
+.choice .sub{display:block;font-size:15px;line-height:1.45;margin-top:8px}
+.choice .go{flex:0 0 auto;width:52px;height:52px;display:flex;align-items:center;justify-content:center;font-size:1.6rem;font-weight:800;
+  background:var(--black);color:var(--white);border:3px solid var(--black)}
+.choice.yellow .go{background:var(--black);color:var(--yellow)}
+
+footer{position:relative;z-index:1;background:var(--black);color:var(--white);padding:18px 20px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;
+  font-stretch:70%;font-weight:800;text-transform:uppercase;letter-spacing:.08em;font-size:12px}
+footer a{color:var(--yellow)}
+
+/* quick pop-in on load */
+.js .inner > *{opacity:0;translate:0 14px;transition:opacity 500ms cubic-bezier(.22,.61,.36,1),translate 500ms cubic-bezier(.22,.61,.36,1)}
+.js.ready .inner > *{opacity:1;translate:0 0}
+.js.ready .inner > :nth-child(2){transition-delay:80ms}
+.js.ready .inner > :nth-child(3){transition-delay:160ms}
+
+@media (min-width:800px){
+  .clouds-wide{display:block}.clouds-phone{display:none}
+  main{padding:36px 48px 52px}
+  .name{font-size:9.5vw}
+  .pick{font-size:2rem;margin:20px 0 44px}
+  .choices{grid-template-columns:repeat(2,minmax(0,1fr));gap:44px}
+  .choice.red{rotate:-1deg}
+  .choice.yellow{rotate:1deg}
+  .choice b{font-size:2.6rem}
+}
+@media (min-width:1500px){.name{font-size:142px}}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none !important}
+  .js .inner > *{opacity:1;translate:0 0}
+}
